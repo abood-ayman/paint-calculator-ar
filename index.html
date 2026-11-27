@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة الدهانات (كم لتر تحتاج؟) | أداة مجانية</title>
+<meta name="description" content="احسب كم لتر دهان تحتاج لأي أوضة من أبعادها: مساحة الحيطان ناقص الشبابيك والأبواب، بعدد الأوجه ونسبة التغطية. دون إرسال أي بيانات.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,'Segoe UI',Arial,sans-serif;background:#f1f5f9;color:#1e293b;line-height:1.7;min-height:100vh;display:flex;flex-direction:column}
+header{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;padding:1.6rem 1rem;text-align:center}
+header h1{font-size:1.5rem}
+.tagline{opacity:.92;font-size:.95rem;margin-top:.25rem}
+main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:1rem}
+.card{background:#fff;border-radius:14px;padding:1.25rem;box-shadow:0 1px 4px rgba(15,23,42,.08);margin-bottom:1rem}
+.card h2{font-size:1.1rem;margin-bottom:.4rem;color:#0f766e}
+label{display:block;font-weight:700;margin:.75rem 0 .3rem}
+input,select,textarea{width:100%;padding:.7rem .8rem;border:1.5px solid #cbd5e1;border-radius:10px;font-size:1rem;font-family:inherit;background:#fff;color:#1e293b}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#0f766e;box-shadow:0 0 0 3px rgba(20,184,166,.18)}
+.row{display:flex;gap:.6rem}
+.row>*{flex:1;min-width:0}
+button{display:inline-block;width:100%;padding:.8rem;border:0;border-radius:10px;background:#0f766e;color:#fff;font-size:1.05rem;font-weight:700;cursor:pointer;font-family:inherit;margin-top:1rem}
+button:hover{background:#115e59}
+button.ghost{background:#e2e8f0;color:#1e293b}
+.result{background:#ecfdf5;border:1.5px solid #6ee7b7;border-radius:10px;padding:1rem;margin-top:1rem;font-size:1.05rem;word-break:break-word}
+.result b{color:#047857}
+.result.warn{background:#fffbeb;border-color:#fcd34d}
+.result.warn b{color:#b45309}
+.result.bad{background:#fef2f2;border-color:#fca5a5}
+.result.bad b{color:#b91c1c}
+.muted{color:#64748b;font-size:.85rem}
+footer{background:#0f172a;color:#94a3b8;text-align:center;padding:1.2rem 1rem;font-size:.85rem;line-height:1.9}
+footer a{color:#5eead4}
+table{width:100%;border-collapse:collapse;margin-top:.5rem}
+th,td{padding:.5rem;border-bottom:1px solid #e2e8f0;text-align:right;font-size:.95rem}
+.big{font-size:1.6rem;font-weight:800}
+.hidden{display:none}
+.chk{display:flex;align-items:center;gap:.5rem;margin:.3rem 0}
+.chk input{width:auto}
+
+</style>
+</head>
+<body>
+<header>
+<h1>حاسبة الدهانات</h1>
+<p class="tagline">قبل ما تشتري الدهان، اعرف محتاج كام لتر بالظبط</p>
+</header>
+<main>
+<div class="card">
+<h2>احسب الدهان</h2>
+<div class="row">
+<div>
+<label for="len">طول الأوضة (متر)</label>
+<input type="number" inputmode="decimal" id="len" min="0" placeholder="مثال: 5">
+</div>
+<div>
+<label for="wid">العرض (متر)</label>
+<input type="number" inputmode="decimal" id="wid" min="0" placeholder="4">
+</div>
+</div>
+<div class="row">
+<div>
+<label for="h">الارتفاع (متر)</label>
+<input type="number" inputmode="decimal" id="h" min="0" value="3">
+</div>
+<div>
+<label for="coats">عدد الأوجه</label>
+<input type="number" inputmode="numeric" id="coats" min="1" max="4" value="2">
+</div>
+</div>
+<div class="row">
+<div>
+<label for="doors">عدد الأبواب</label>
+<input type="number" inputmode="numeric" id="doors" min="0" value="1">
+</div>
+<div>
+<label for="wins">عدد الشبابيك</label>
+<input type="number" inputmode="numeric" id="wins" min="0" value="1">
+</div>
+</div>
+<label class="check"><input type="checkbox" id="ceil"> دهان السقف أيضًا</label>
+<label for="cov">التغطية (متر مربع لكل لتر للوجه الواحد)</label>
+<input type="number" inputmode="decimal" id="cov" min="1" value="10">
+<button onclick="calc()">احسب</button>
+<div id="out" class="result hidden"></div>
+</div>
+<div class="card">
+<h2>ملحوظة</h2>
+<p>التغطية الفعلية تختلف حسب نوع الدهان وحالة الحيطان (المعجون الجديد يمتص أكثر) وطريقة الدهان. الأرقام الافتراضية (١٠ م²/لتر، باب ٢ م²، شباك ١٫٥ م²) شائعة لكنها تقديرية — زوّد احتياطي حسب حالة شغلك.</p>
+</div>
+
+</main>
+<footer>
+<p>تعمل هذه الأداة بالكامل على جهازك، ولا تُحفظ أو تُرسل أي بيانات إلى أي خادم.</p>
+<p>أداة مجانية مفتوحة المصدر · بُنيت بمساعدة أدوات ذكاء اصطناعي · <a href="https://github.com/abood-ayman/paint-calculator-ar">الكود على GitHub</a></p>
+</footer>
+<script>
+window.__jserrors=[];window.addEventListener('error',function(e){window.__jserrors.push(String(e.message))});
+const g = id => document.getElementById(id);
+const num = id => { const v = parseFloat(g(id).value); return isNaN(v) ? 0 : v; };
+const ar = (n, d = 1) => n.toLocaleString('ar-EG', { maximumFractionDigits: d });
+
+function paint(len, wid, h, doors, wins, coats, cov, ceil) {
+  const DOOR = 2, WIN = 1.5;
+  let area = 2 * (len + wid) * h - doors * DOOR - wins * WIN;
+  if (ceil) area += len * wid;
+  if (area < 0) area = 0;
+  const liters = area * coats / cov;
+  return { area, liters, withSpare: liters * 1.1 };
+}
+
+function calc() {
+  const len = num('len'), wid = num('wid'), h = num('h');
+  const doors = Math.floor(num('doors')), wins = Math.floor(num('wins'));
+  let coats = Math.floor(num('coats')); if (coats < 1) coats = 1;
+  const cov = num('cov'), ceil = g('ceil').checked;
+  const el = g('out');
+  el.classList.remove('hidden');
+  if (len <= 0 || wid <= 0 || h <= 0 || cov <= 0) { el.innerHTML = '<p>أدخل أبعاد الأوضة ونسبة التغطية.</p>'; return; }
+  const r = paint(len, wid, h, doors, wins, coats, cov, ceil);
+  let out = '<p class="big">تحتاج حوالي <b>' + ar(r.liters) + ' لتر</b> (' + ar(r.withSpare) + ' مع احتياطي ١٠٪)</p><ul>';
+  out += '<li>مساحة الدهان الصافية: ' + ar(r.area) + ' متر مربع' + (ceil ? ' (شاملة السقف)' : '') + '</li>';
+  out += '<li>' + coats.toLocaleString('ar-EG') + ' وجه × تغطية ' + ar(cov) + ' م²/لتر</li></ul>';
+  el.innerHTML = out;
+}
+
+window.__test = function () {
+  const r = paint(5, 4, 3, 1, 1, 2, 10, false);
+  const c = paint(5, 4, 3, 1, 1, 2, 10, true);
+  const ok = Math.abs(r.area - 50.5) < 0.001 && Math.abs(r.liters - 10.1) < 0.001 &&
+    Math.abs(c.area - 70.5) < 0.001 && Math.abs(c.liters - 14.1) < 0.001;
+  return { pass: ok, details: { r, c } };
+};
+
+window.__demo = function () {
+  g('len').value = 5; g('wid').value = 4; g('h').value = 3;
+  g('doors').value = 1; g('wins').value = 1; g('coats').value = 2; g('cov').value = 10; g('ceil').checked = true;
+  calc();
+};
+
+</script>
+</body>
+</html>
